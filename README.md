@@ -1,6 +1,8 @@
 # Pasilla expression QC
 
-Seven fruit-fly RNA-seq libraries let us ask how much a sample plot depends on normalization and which samples drive its shape. In this example, omitting the only treated single-read sample shifts the plot most under both normalization methods.
+Seven fruit-fly RNA-seq libraries let us ask how much a sample plot depends on normalization and which samples drive its shape. Using the package labels, omitting the only treated single-read sample shifts the plot most under both normalization methods.
+
+**A note on the labels.** The article and package describe the sample allocation differently. The [source review](docs/review-2026-10-21.md#source-reconciliation) found support for the package labels, but the mapping to the count columns remains unresolved.
 
 ![Ranked comparison of omission residuals. Removing treated1 gives 0.233 for total-count normalization and 0.219 for median-ratio normalization.](docs/figures/omission-comparison.svg)
 

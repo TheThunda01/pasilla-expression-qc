@@ -72,6 +72,13 @@ Review date: 20 October 2026; source rechecks completed 21 October 2026 UTC. No 
 
 - National Center for Biotechnology Information. (n.d.). [ps: pasilla, Drosophila melanogaster (Gene ID 44258)](https://www.ncbi.nlm.nih.gov/gene/44258). Official resource; access check: 21 October 2026 (unavailable).
 
+## Sample metadata follow-up
+
+The [comparison of totals](../data/README.md#what-the-archive-totals-establish) uses two additional public sources checked on 12 December 2026 UTC.
+
+- National Center for Biotechnology Information. [Sequence Read Archive RunInfo for SRP001537](https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=SRP001537). Sample names, read layouts and counts for the 22 selected runs. The [audit record](reference-audit.json) includes the exact subset.
+- Nowicka M, Robinson M. (2026). [Generation of transcript counts from pasilla dataset with kallisto](https://bioconductor.org/packages/release/data/experiment/vignettes/PasillaTranscriptExpr/inst/doc/PasillaTranscriptExpr.pdf#page=6). Bioconductor, PasillaTranscriptExpr 1.42.0, p. 6. The metadata table connects accession identifiers to groups and library layouts. Its transcript counts were not used.
+
 ## How to read the evidence
 
 Full-text access means relevant passages were accessible, not that every supplement or cited reference was reviewed. Abstract appraisal supports only the limited scope recorded in the audit. Unavailable and metadata-only sources remain visibly unresolved; historical source records and data have not been silently replaced.

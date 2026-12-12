@@ -411,5 +411,66 @@
         "finding": "The publisher lists online publication 30 December 2024 and volume41 issue1 January2025. Corrected the earlier 26 December online date while retaining the justified 2025 issue-year citation. Methods and performance were not newly appraised."
       }
     ]
+  },
+  "sample_review_2026_12_12": {
+    "date": "2026-12-12",
+    "scope": "Comparison of public sample metadata in UTC. No sequence files or new alignments were used.",
+    "checks": [
+      {
+        "id": "brooks-2011-table1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3032923/",
+        "access": "Table 1, footnote a",
+        "finding": "The article describes three untreated and four depleted replicates."
+      },
+      {
+        "id": "pasilla-annotation",
+        "url": "https://bioconductor.org/packages/release/data/experiment/vignettes/pasilla/inst/doc/create_objects.html",
+        "access": "Sample annotation table in section 2 and the archived package CSV",
+        "finding": "Three treated and four untreated samples. For paired libraries the numeric part of the total appears before (x2)."
+      },
+      {
+        "id": "pasilla-transcript-metadata",
+        "url": "https://bioconductor.org/packages/release/data/experiment/vignettes/PasillaTranscriptExpr/inst/doc/PasillaTranscriptExpr.pdf#page=6",
+        "access": "Nowicka and Robinson, PasillaTranscriptExpr 1.42.0, p. 6, sample metadata only",
+        "finding": "The condition and library layout for GSM461176 through GSM461182 agree in aggregate with the pasilla package. The transcript dataset is a separate derived product."
+      },
+      {
+        "id": "sra-srp001537",
+        "url": "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=SRP001537",
+        "access": "RunInfo metadata, filtering SampleName to GSM461176 through GSM461182",
+        "finding": "22 distinct runs. Each of the three single-read totals matches one package total of the same layout. No paired sample total matches a package pair count. Totals do not prove column identity."
+      }
+    ],
+    "fields": [
+      "SampleName",
+      "LibraryLayout",
+      "Run",
+      "spots",
+      "spots_with_mates"
+    ],
+    "runs": [
+      ["GSM461176", "SINGLE", "SRR031708", 5836296, 0],
+      ["GSM461176", "SINGLE", "SRR031709", 3812809, 0],
+      ["GSM461176", "SINGLE", "SRR031710", 5781029, 0],
+      ["GSM461176", "SINGLE", "SRR031711", 6064911, 0],
+      ["GSM461176", "SINGLE", "SRR031712", 6313495, 0],
+      ["GSM461176", "SINGLE", "SRR031713", 6475981, 0],
+      ["GSM461177", "PAIRED", "SRR031714", 5327425, 5327425],
+      ["GSM461177", "PAIRED", "SRR031715", 5248396, 5248396],
+      ["GSM461178", "PAIRED", "SRR031716", 5921707, 5921707],
+      ["GSM461178", "PAIRED", "SRR031717", 6308395, 6308395],
+      ["GSM461179", "SINGLE", "SRR031718", 6724171, 0],
+      ["GSM461179", "SINGLE", "SRR031719", 4310978, 0],
+      ["GSM461179", "SINGLE", "SRR031720", 6591533, 0],
+      ["GSM461179", "SINGLE", "SRR031721", 6769036, 0],
+      ["GSM461179", "SINGLE", "SRR031722", 6197681, 0],
+      ["GSM461179", "SINGLE", "SRR031723", 4565268, 0],
+      ["GSM461180", "PAIRED", "SRR031724", 5962418, 5962418],
+      ["GSM461180", "PAIRED", "SRR031725", 6301052, 6301052],
+      ["GSM461181", "PAIRED", "SRR031726", 6372581, 6372581],
+      ["GSM461181", "PAIRED", "SRR031727", 6094577, 6094577],
+      ["GSM461182", "SINGLE", "SRR031728", 4988862, 0],
+      ["GSM461182", "SINGLE", "SRR031729", 12824004, 0]
+    ]
   }
 }

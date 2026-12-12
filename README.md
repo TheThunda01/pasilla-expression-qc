@@ -1,6 +1,6 @@
 # Pasilla expression QC
 
-Seven fruit-fly RNA-seq libraries let us ask how much a sample plot depends on normalization and which samples drive its shape. Using the package labels, omitting the only treated single-read sample shifts the plot most under both normalization methods.
+**Which library changes the sample plot most when left out?** In these seven fruit-fly RNA sequencing libraries, both normalization methods point to `treated1`. Its [omission residual](results/leave_one_out_stability.csv) was 0.233 with total-count normalization and 0.219 with median-ratio normalization. Larger residuals mean the six remaining samples moved more after alignment.
 
 **A note on the labels.** The article and package describe the sample allocation differently. The [source review](docs/review-2026-10-21.md#source-reconciliation) found support for the package labels, but the mapping to the count columns remains unresolved.
 
@@ -12,7 +12,7 @@ Each row compares the two normalization methods after the same library is omitte
 
 ## Why this project
 
-The Bioconductor `pasilla` package supplies gene counts for three treated and four untreated samples, with single-read and paired-end libraries. Each count records assignments to a gene. The repository includes the published count matrix, annotation, and upstream package description. Both the analysis and the result audit require a single manifest entry for each analysis input and verify the listed file sizes and SHA-256 hashes. [Data provenance and licenses](data/README.md)
+The Bioconductor [`pasilla` package](https://bioconductor.org/packages/release/data/experiment/html/pasilla.html) supplies gene counts for three treated and four untreated samples, with single-read and paired-end libraries. Each count records assignments to a gene. The repository includes the published count matrix, annotation, and upstream package description. Both the analysis and the result audit require a single manifest entry for each analysis input and verify the listed file sizes and SHA-256 hashes. [Data provenance and licenses](data/README.md)
 
 ## What it does
 
@@ -82,7 +82,7 @@ PCA summarizes the chosen transformed matrices. Clusters and separation do not e
 
 ![Sample coordinates, normalization factors and omission sensitivity](docs/figures/sample-explorer/sample-explorer.png)
 
-The [sample explorer](docs/sample-explorer.md) links those summaries through hover details and consistent condition/read-type labels. It reads the saved tables, checks identity alignment and complete omissions, and leaves the audited result package unchanged. `treated1` remains the only treated single-read sample; its influence does not justify automatic removal or resolve the source-label discrepancy.
+The [sample explorer](docs/sample-explorer.md) shows both residuals and the factor ratio for each library in a table, with the full plots below. Under the package labels, `treated1` is the only treated single-read library. Its omission also changes the mix of read types and conditions. The result alone cannot justify dropping it or resolve the [source-label discrepancy](docs/review-2026-10-21.md#source-reconciliation).
 
 ## Practical use and limitations
 

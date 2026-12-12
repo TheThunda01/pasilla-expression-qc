@@ -1,6 +1,8 @@
-# Inspect sample sensitivity together
+# Inspect omission sensitivity
 
 The [interactive sample explorer](figures/sample-explorer/sample-explorer.html) puts the saved PCA coordinates, normalization factor ratios, and omission residuals in one view. Download the HTML using GitHub's **Download raw file** control and open it locally. Its plotting library is included, so it needs no server or network connection.
+
+The table shows both omission residuals and the normalization factor ratio for each sample. Use **Charts** to inspect the full principal component plots. On a phone, the table shows each sample with its own labels and only the chart scrolls sideways.
 
 ![Sample geometry, factor ratios and omission sensitivity](figures/sample-explorer/sample-explorer.png)
 

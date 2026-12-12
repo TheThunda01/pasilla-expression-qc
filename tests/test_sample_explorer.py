@@ -31,6 +31,20 @@ class SampleExplorerTests(unittest.TestCase):
             writer.writeheader()
             writer.writerows(rows)
 
+    def test_offline_table_matches_the_saved_results(self):
+        data, fingerprints = MODULE.load_results(ROOT / 'results')
+        summary = MODULE.overview(data)
+        self.assertEqual(len(summary['records']), 7)
+        expected = MODULE.page('', '', fingerprints, **summary)
+        saved = (ROOT / 'docs/figures/sample-explorer/sample-explorer.html').read_text(encoding='utf-8')
+        self.assertEqual(saved.split('<section id="charts"')[0], expected.split('<section id="charts"')[0])
+        self.assertIn('<div class="chart" role="region"', saved)
+        self.assertIn('tabindex="0"', saved)
+        for digest in fingerprints.values():
+            self.assertIn(digest, saved)
+        summary['records'][0][0] = '<sample & label>'
+        self.assertIn('&lt;sample &amp; label&gt;', MODULE.page('', '', fingerprints, **summary))
+
     def test_reference_keeps_all_samples_and_omissions(self):
         data, hashes = MODULE.load_results(self.path)
         self.assertEqual((len(data['samples']), len(data['omissions']), len(hashes)), (7, 14, 4))

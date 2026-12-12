@@ -9,6 +9,7 @@ import itertools
 import json
 import math
 from pathlib import Path
+from string import Template
 
 ROOT = Path(__file__).resolve().parents[1]
 METHODS = {'total_count': 'Total-count', 'median_ratio': 'Median-ratio'}
@@ -67,7 +68,53 @@ def load_results(directory: Path) -> tuple[dict, dict]:
     return dict(samples=samples, coordinates=coordinates, omissions=omissions), fingerprints
 
 
-def render(data: dict, fingerprints: dict, output: Path) -> None:
+def page(fragment, caption, fingerprints, *, title, question, finding, table_title, help_text, headers, records):
+    """Embed an accessible table and a self-contained chart in the offline page."""
+    escape = html.escape
+    columns = ''.join(f'<th scope="col" role="columnheader">{escape(label)}</th>' for label in headers)
+    rows = []
+    for record in records:
+        if len(record) != len(headers):
+            raise ValueError('Every displayed value needs a column label')
+        cells = [f'<th scope="row" role="rowheader">{escape(str(record[0]))}</th>']
+        for label, value in zip(headers[1:], record[1:]):
+            cells.append(f'<td role="cell"><span class="label" aria-hidden="true">{escape(label)}</span>'
+                         f'<span>{escape(str(value))}</span></td>')
+        rows.append('          <tr role="row">' + ''.join(cells) + '</tr>')
+    template = Template(Path(__file__).with_name('explorer.html.in').read_text(encoding='utf-8'))
+    return template.substitute(
+        title=escape(title), question=escape(question), finding=escape(finding),
+        table_title=escape(table_title), help_text=escape(help_text), columns=columns,
+        rows='\n'.join(rows), fragment=fragment, caption=escape(caption),
+        hashes=escape(json.dumps(fingerprints, indent=2)),
+    )
+
+
+def overview(data):
+    samples, omissions = data['samples'], data['omissions']
+
+    def residual(name, method):
+        return omissions[name, method]['procrustes_residual']
+
+    rows = []
+    for name, sample in samples.items():
+        rows.append([name, sample['type'], f"{sample['median_to_total_factor_ratio']:.5f}",
+                     f"{residual(name, 'total_count'):.5f}", f"{residual(name, 'median_ratio'):.5f}"])
+    total, median = (max(samples, key=lambda name: residual(name, method)) for method in METHODS)
+    return dict(
+        title='Pasilla expression QC',
+        question='How much does the sample plot move?',
+        finding=(f'The largest omission residual occurs for {total} with total-count normalization '
+                 f'and {median} with median-ratio normalization. The original sample labels remain unresolved.'),
+        table_title='Omitting one library at a time',
+        help_text=('A larger residual means a larger change in the aligned positions of the other six samples. '
+                   'The factor ratio divides the median-ratio factor by the total-count factor.'),
+        headers=['Omitted sample', 'Read type', 'Factor ratio', 'Total-count residual', 'Median-ratio residual'],
+        records=rows,
+    )
+
+
+def render(data: dict, fingerprints: dict, output: Path, *, html_only: bool = False) -> None:
     import plotly
     import plotly.graph_objects as go
     from plotly.subplots import make_subplots
@@ -120,9 +167,10 @@ def render(data: dict, fingerprints: dict, output: Path) -> None:
         'Hover on samples to connect their labels, scaling factor ratio and omission residual. No model was refit.')
     output.mkdir(parents=True, exist_ok=True)
     fragment = figure.to_html(full_html=False, include_plotlyjs=True, div_id='pasilla-sample-explorer', config={'displaylogo': False, 'responsive': True})
-    content = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pasilla sample explorer</title><style>body{font:16px/1.55 Arial,sans-serif;margin:24px auto;max-width:1300px;padding:0 20px;color:#20303c}pre{white-space:pre-wrap;font-size:12px}</style><h1>Inspect sample sensitivity</h1><p>' + caption + '</p>' + fragment + '<h2>Source fingerprints (LF-normalized SHA-256)</h2><pre>' + html.escape(json.dumps(fingerprints, indent=2)) + '</pre></html>'
+    content = page(fragment, caption, fingerprints, **overview(data))
     (output / 'sample-explorer.html').write_text(content, encoding='utf-8')
-    figure.write_image(str(output / 'sample-explorer.png'), scale=1.5)
+    if not html_only:
+        figure.write_image(str(output / 'sample-explorer.png'), scale=1.5)
     (output / 'source-manifest.json').write_text(json.dumps({'schema_version': 1, 'plotly_version': plotly.__version__, 'source_sha256_lf_normalized': fingerprints, 'samples': len(samples), 'omission_rows': len(omissions), 'scope': caption}, indent=2) + '\n', encoding='utf-8')
 
 
@@ -131,10 +179,11 @@ def main() -> None:
     parser.add_argument('--results-dir', type=Path, default=ROOT / 'results')
     parser.add_argument('--output-dir', type=Path, default=ROOT / 'docs/figures/sample-explorer')
     parser.add_argument('--check-only', action='store_true')
+    parser.add_argument('--html-only', action='store_true', help='Write the HTML and manifest without rendering a PNG')
     args = parser.parse_args()
     data, fingerprints = load_results(args.results_dir)
     if not args.check_only:
-        render(data, fingerprints, args.output_dir)
+        render(data, fingerprints, args.output_dir, html_only=args.html_only)
     print(json.dumps({'samples': len(data['samples']), 'omission_rows': len(data['omissions']), 'validated': True}))
 
 

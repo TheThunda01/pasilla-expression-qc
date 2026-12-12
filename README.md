@@ -2,7 +2,7 @@
 
 **Which library changes the sample plot most when left out?** In these seven fruit-fly RNA sequencing libraries, both normalization methods point to `treated1`. Its [omission residual](results/leave_one_out_stability.csv) was 0.233 with total-count normalization and 0.219 with median-ratio normalization. Larger residuals mean the six remaining samples moved more after alignment.
 
-**A note on the labels.** The article and package describe the sample allocation differently. The [source review](docs/review-2026-10-21.md#source-reconciliation) found support for the package labels, but the mapping to the count columns remains unresolved.
+**Why the label matters.** The article and the package disagree about the numbers of treated and untreated samples. The [archive comparison](data/README.md#what-the-archive-totals-establish) found an exact total for each of the three single-read libraries, including `treated1`. None of the four paired totals matched exactly. The analysis keeps the supplied labels.
 
 ![Ranked comparison of omission residuals. Removing treated1 gives 0.233 for total-count normalization and 0.219 for median-ratio normalization.](docs/figures/omission-comparison.svg)
 
@@ -88,7 +88,7 @@ The [sample explorer](docs/sample-explorer.md) shows both residuals and the fact
 
 Use the [practical-use guide](docs/practical-use.md) to create and verify a snapshot for a new result directory. Matching bytes alone does not establish numerical reproducibility or biological validity.
 
-Sample-label provenance remains unresolved. The [source follow-up](docs/review-2026-10-21.md#source-reconciliation) found archive metadata supporting the package's allocation, but the article text differs and the exact mapping to the derived count columns remains unaudited. This project retains the package labels and makes no differential-expression or splicing inference.
+The [October review](docs/review-2026-10-21.md#source-reconciliation) compared group sizes. The [December check](data/README.md#what-the-archive-totals-establish) also compared archived totals. The sample identifiers behind every derived column have yet to be independently established. The plots describe the supplied data and cannot establish differential expression or splicing.
 
 ### Numerical comparison
 
@@ -106,7 +106,7 @@ The separate [numerical comparator](docs/practical-use.md) checks reruns without
 | [Assumptions](docs/assumptions.md) | Rationale, checks, and consequences of material assumptions |
 | [Reference audit](docs/reference-audit.json) | Source-by-source verification and access limits |
 | [Scientific and editorial review](docs/review-2026-10-20.md) | Corrections, coverage, and verification results |
-| [Maintenance and source review](docs/review-2026-10-21.md) | Current fixes, source checks, validation, and remaining limits |
+| [Maintenance and source review](docs/review-2026-10-21.md) | October source checks and their limits |
 | [Data provenance](data/README.md) | Pinned files, licenses, and unresolved labels |
 | [Practical use](docs/practical-use.md) | Contracts, worked audit, and next improvements |
 | [Literature review](docs/literature-review.md) | Bounded evidence review and implementation rationale |
